@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FrameCarft.LK | Preserve Your Memories with Elegance</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        cream: '#FAF8F5',
+                        amberGold: '#d97706',
+                        amberGoldHover: '#b45309',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        body { background-color: #FAF8F5; color: #1e293b; }
+        .frame-shadow {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.12), 0 8px 10px -6px rgba(0, 0, 0, 0.08);
+        }
+        /* Glass reflection effect */
+        .glass-sheen {
+            background: linear-gradient(135deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.05) 45%, rgba(255,255,255,0) 50%, rgba(255,255,255,0.2) 100%);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        .fade-in { animation: fadeIn 0.25s ease-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-amber-200 selection:text-slate-900">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- Header / Navigation -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-stone-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" onclick="switchView('store'); return false;" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-900 text-amber-500 flex items-center justify-center shadow-md group-hover:bg-amber-600 group-hover:text-white transition-colors">
+                    <i class="fa-regular fa-image text-lg sm:text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-serif font-bold text-lg sm:text-xl tracking-tight text-slate-900 leading-none">
+                        FrameCarft<span class="text-amber-600">.LK</span>
+                    </h1>
+                    <p class="text-[10px] sm:text-xs text-slate-500 tracking-wide uppercase font-medium mt-0.5">Custom Photo Framing</p>
+                </div>
+            </a>
+
+            <!-- Navigation Actions -->
+            <nav class="flex items-center gap-2 sm:gap-3">
+                <button id="nav-store-btn" onclick="switchView('store')" class="px-3 py-2 sm:px-4 rounded-xl text-sm font-medium bg-amber-50 text-amber-700 border border-amber-200/70 transition-all">
+                    <i class="fa-solid fa-store sm:mr-1.5"></i><span class="hidden sm:inline">Storefront</span>
+                </button>
+                <button id="nav-admin-btn" onclick="handleAdminClick()" class="px-3 py-2 sm:px-4 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 border border-transparent hover:border-slate-200 transition-all flex items-center gap-1.5">
+                    <i class="fa-solid fa-shield-halved text-amber-600"></i>
+                    <span class="hidden sm:inline">Admin Panel</span>
+                    <span class="sm:hidden">Admin</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- CUSTOMER STOREFRONT VIEW                                  -->
+    <!-- ========================================================= -->
+    <main id="storefront-view" class="flex-1 fade-in">
+        <!-- Hero Section -->
+        <section class="relative overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-stone-900 text-white">
+            <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#d97706 1px, transparent 1px); background-size: 28px 28px;"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 relative z-10 grid lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-semibold tracking-wide uppercase">
+                        <i class="fa-solid fa-truck-fast"></i> Islandwide Delivery Available
+                    </div>
+                    <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">
+                        Preserve Your Memories with <span class="text-amber-500 italic">Elegance</span>
+                    </h2>
+                    <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Handcrafted Glass, Flymount, and Cristel Laminate photo frames made in Sri Lanka. Fair pricing, crystal-clear finish, and safe courier delivery right to your doorstep.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start pt-2">
+                        <a href="#catalog" class="px-7 py-3.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-semibold shadow-lg shadow-amber-900/30 transition-all flex items-center justify-center gap-2">
+                            <span>Browse Frames</span>
+                            <i class="fa-solid fa-arrow-down text-sm"></i>
+                        </a>
+                        <a href="#how-it-works" class="px-7 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-medium border border-white/15 transition-all flex items-center justify-center gap-2">
+                            <i class="fa-regular fa-circle-question"></i>
+                            <span>How to Order</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Visual Showcase -->
+                <div class="lg:col-span-5 hidden sm:flex justify-center items-center relative">
+                    <div class="relative w-72 h-80">
+                        <!-- Back frame -->
+                        <div class="absolute -left-6 top-8 w-48 h-60 bg-white p-2.5 rounded-sm shadow-2xl border-8 border-stone-700 -rotate-6 transform transition hover:rotate-0 duration-500">
+                            <div class="w-full h-full bg-gradient-to-br from-amber-100 to-stone-300 flex items-center justify-center relative overflow-hidden">
+                                <i class="fa-solid fa-mountain-sun text-5xl text-stone-500/60"></i>
+                                <div class="glass-sheen absolute inset-0"></div>
+                            </div>
+                        </div>
+                        <!-- Front frame -->
+                        <div class="absolute right-0 top-0 w-56 h-72 bg-white p-3 rounded-sm shadow-2xl border-[10px] border-amber-700 rotate-3 transform transition hover:scale-105 duration-500">
+                            <div class="w-full h-full bg-gradient-to-tr from-slate-800 via-slate-700 to-amber-900 flex flex-col items-center justify-center p-4 text-center relative overflow-hidden">
+                                <i class="fa-regular fa-heart text-4xl text-amber-400/90 mb-2"></i>
+                                <p class="font-serif text-white text-lg">FrameCarft.LK</p>
+                                <p class="text-[11px] text-amber-200/80 mt-1">Timeless Quality</p>
+                                <div class="glass-sheen absolute inset-0"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trust Strip -->
+        <section class="bg-white border-b border-stone-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-gem"></i>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-slate-900 text-sm">Premium Finish</p>
+                        <p class="text-xs text-slate-500">Glass, Flymount & Laminate</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-tags"></i>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-slate-900 text-sm">Fair LKR Pricing</p>
+                        <p class="text-xs text-slate-500">Transparent costs & delivery</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-box-open"></i>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-slate-900 text-sm">Safe Packaging</p>
+                        <p class="text-xs text-slate-500">Bubble-wrapped protection</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-slate-900 text-sm">Easy Ordering</p>
+                        <p class="text-xs text-slate-500">Instant WhatsApp confirmation</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Catalog Section -->
+        <section id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <p class="text-amber-600 font-semibold text-sm uppercase tracking-wider mb-1">Our Collection</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900">Choose Your Frame Style</h2>
+                </div>
+
+                <!-- Category Filter Tabs -->
+                <div id="category-tabs" class="flex flex-wrap gap-2">
+                    <button onclick="filterCategory('All')" data-cat="All" class="cat-tab px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 text-white shadow-sm transition-all">
+                        All Frames
+                    </button>
+                    <button onclick="filterCategory('Glass Frame')" data-cat="Glass Frame" class="cat-tab px-4 py-2 rounded-xl text-sm font-medium bg-white text-slate-600 border border-stone-200 hover:border-amber-400 transition-all">
+                        Glass Frame
+                    </button>
+                    <button onclick="filterCategory('Flymount Frame')" data-cat="Flymount Frame" class="cat-tab px-4 py-2 rounded-xl text-sm font-medium bg-white text-slate-600 border border-stone-200 hover:border-amber-400 transition-all">
+                        Flymount Frame
+                    </button>
+                    <button onclick="filterCategory('Cristel Laminate Frame')" data-cat="Cristel Laminate Frame" class="cat-tab px-4 py-2 rounded-xl text-sm font-medium bg-white text-slate-600 border border-stone-200 hover:border-amber-400 transition-all">
+                        Cristel Laminate
+                    </button>
+                </div>
+            </div>
+
+            <!-- Interactive Frame Cards Grid -->
+            <div id="frames-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Populated dynamically by JS -->
+            </div>
+
+            <!-- Quick Price Table Reference -->
+            <div class="mt-16 bg-white rounded-3xl border border-stone-200 shadow-sm overflow-hidden">
+                <div class="p-6 sm:p-8 border-b border-stone-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="font-serif text-2xl font-bold text-slate-900">Complete Price List (LKR)</h3>
+                        <p class="text-sm text-slate-500 mt-1">All prices are updated live. Large glass frames (10×12 and above) are Pickup Only to prevent courier damage.</p>
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold border border-emerald-200 w-fit">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Live Pricing
+                    </span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-stone-50 text-slate-600 text-xs uppercase tracking-wider border-b border-stone-200">
+                            <tr>
+                                <th class="py-3.5 px-6 font-semibold">Frame Category</th>
+                                <th class="py-3.5 px-6 font-semibold">Size (inches)</th>
+                                <th class="py-3.5 px-6 font-semibold">Price (LKR)</th>
+                                <th class="py-3.5 px-6 font-semibold">Delivery Option</th>
+                                <th class="py-3.5 px-6 font-semibold text-right">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="price-list-tbody" class="divide-y divide-stone-100">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section id="how-it-works" class="bg-stone-100/70 border-t border-stone-200 py-14 sm:py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <p class="text-amber-600 font-semibold text-sm uppercase tracking-wider mb-1">Simple Process</p>
+                    <h2 class="font-serif text-3xl font-bold text-slate-900">How to Order Your Frame</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-2xl border border-stone-200/80 shadow-sm text-center">
+                        <div class="w-12 h-12 rounded-2xl bg-slate-900 text-amber-400 font-bold text-lg flex items-center justify-center mx-auto mb-4">1</div>
+                        <h3 class="font-semibold text-lg text-slate-900 mb-2">Pick Style & Size</h3>
+                        <p class="text-sm text-slate-500 leading-relaxed">Select Glass, Flymount, or Cristel Laminate and choose your preferred frame size to see exact LKR pricing.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-stone-200/80 shadow-sm text-center">
+                        <div class="w-12 h-12 rounded-2xl bg-slate-900 text-amber-400 font-bold text-lg flex items-center justify-center mx-auto mb-4">2</div>
+                        <h3 class="font-semibold text-lg text-slate-900 mb-2">Place Your Order</h3>
+                        <p class="text-sm text-slate-500 leading-relaxed">Fill in your contact details and delivery address (if applicable). You will receive a unique Order ID immediately.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-stone-200/80 shadow-sm text-center">
+                        <div class="w-12 h-12 rounded-2xl bg-slate-900 text-amber-400 font-bold text-lg flex items-center justify-center mx-auto mb-4">3</div>
+                        <h3 class="font-semibold text-lg text-slate-900 mb-2">Send Photo on WhatsApp</h3>
+                        <p class="text-sm text-slate-500 leading-relaxed">Copy your order summary and send it along with your high-resolution photo via WhatsApp to start printing.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- ADMIN PANEL VIEW                                          -->
+    <!-- ========================================================= -->
+    <main id="admin-view" class="flex-1 hidden fade-in bg-stone-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+            <!-- Admin Header -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+                <div>
+                    <div class="inline-flex items-center gap-2 text-xs font-semibold text-amber-700 bg-amber-100 px-3 py-1 rounded-full mb-2">
+                        <i class="fa-solid fa-lock-open"></i> Admin Authenticated
+                    </div>
+                    <h2 class="font-serif text-3xl font-bold text-slate-900">FrameCarft.LK Management</h2>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button onclick="switchView('store')" class="px-4 py-2.5 rounded-xl bg-white border border-stone-200 text-slate-700 hover:bg-stone-50 text-sm font-medium transition-all">
+                        <i class="fa-solid fa-eye mr-1.5"></i> View Store
+                    </button>
+                    <button onclick="logoutAdmin()" class="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-medium shadow-sm transition-all">
+                        <i class="fa-solid fa-right-from-bracket mr-1.5"></i> Logout
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dashboard Summary Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-8">
+                <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-sm font-medium text-slate-500">Total Orders</span>
+                        <span class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center"><i class="fa-solid fa-bag-shopping"></i></span>
+                    </div>
+                    <p id="stat-total-orders" class="text-3xl font-bold text-slate-900">0</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-sm font-medium text-slate-500">Pending Orders</span>
+                        <span class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center"><i class="fa-solid fa-clock"></i></span>
+                    </div>
+                    <p id="stat-pending-orders" class="text-3xl font-bold text-amber-600">0</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-sm font-medium text-slate-500">Total Revenue</span>
+                        <span class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center"><i class="fa-solid fa-coins"></i></span>
+                    </div>
+                    <p id="stat-total-revenue" class="text-2xl sm:text-3xl font-bold text-slate-900">LKR 0</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-sm font-medium text-slate-500">Est. Net Profit</span>
+                        <span class="w-9 h-9 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center"><i class="fa-solid fa-chart-line"></i></span>
+                    </div>
+                    <p id="stat-net-profit" class="text-2xl sm:text-3xl font-bold text-emerald-700">LKR 0</p>
+                    <p class="text-xs text-slate-400 mt-1">(Selling Price − Cost) × Qty</p>
+                </div>
+            </div>
+
+            <!-- Admin Sub-tabs -->
+            <div class="flex gap-2 border-b border-stone-200 mb-6">
+                <button id="admin-tab-orders-btn" onclick="switchAdminTab('orders')" class="px-5 py-3 text-sm font-semibold border-b-2 border-amber-600 text-amber-700 transition-colors">
+                    <i class="fa-solid fa-list-check mr-2"></i>Orders Management
+                </button>
+                <button id="admin-tab-pricing-btn" onclick="switchAdminTab('pricing')" class="px-5 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition-colors">
+                    <i class="fa-solid fa-sliders mr-2"></i>Pricing & Profit Manager
+                </button>
+            </div>
+
+            <!-- Orders Management Tab -->
+            <div id="admin-tab-orders" class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
+                <div class="p-5 border-b border-stone-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <h3 class="font-semibold text-lg text-slate-900">Customer Orders</h3>
+                    <div class="flex items-center gap-2">
+                        <select id="order-status-filter" onchange="renderAdminOrders()" class="px-3 py-2 rounded-lg border border-stone-200 text-sm bg-stone-50 focus:outline-none focus:border-amber-500">
+                            <option value="All">All Statuses</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Confirmed">Confirmed</option>
+                            <option value="Printing">Printing</option>
+                            <option value="Completed">Completed</option>
+                            <option value="Cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-stone-50 text-slate-600 text-xs uppercase tracking-wider border-b border-stone-200">
+                            <tr>
+                                <th class="py-3.5 px-4 font-semibold">Order ID / Date</th>
+                                <th class="py-3.5 px-4 font-semibold">Customer Details</th>
+                                <th class="py-3.5 px-4 font-semibold">Frame & Size</th>
+                                <th class="py-3.5 px-4 font-semibold text-center">Qty</th>
+                                <th class="py-3.5 px-4 font-semibold">Delivery</th>
+                                <th class="py-3.5 px-4 font-semibold">Total</th>
+                                <th class="py-3.5 px-4 font-semibold">Profit</th>
+                                <th class="py-3.5 px-4 font-semibold">Status</th>
+                                <th class="py-3.5 px-4 font-semibold text-right">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-orders-tbody" class="divide-y divide-stone-100">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Pricing & Profit Manager Tab -->
+            <div id="admin-tab-pricing" class="hidden space-y-6">
+                <div class="bg-white rounded-2xl border border-stone-200 shadow-sm p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="font-semibold text-lg text-slate-900">Edit Costs, Selling Prices & Delivery Fees</h3>
+                        <p class="text-sm text-slate-500">Profit and margin update automatically as you type. Click <strong>Save Changes</strong> to publish live to the Customer Storefront.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="resetPricingDefaults()" class="px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-slate-700 text-sm font-medium transition-all">
+                            <i class="fa-solid fa-rotate-left mr-1.5"></i> Reset to Defaults
+                        </button>
+                        <button onclick="savePricingChanges()" class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold shadow-sm transition-all">
+                            <i class="fa-solid fa-floppy-disk mr-1.5"></i> Save Changes
+                        </button>
+                    </div>
+                </div>
+
+                <div id="admin-pricing-container" class="space-y-6">
+                    <!-- Populated dynamically grouped by category -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-amber-600 text-white flex items-center justify-center">
+                    <i class="fa-regular fa-image"></i>
+                </div>
+                <span class="font-serif font-bold text-white text-lg">FrameCarft<span class="text-amber-500">.LK</span></span>
+            </div>
+            <p class="text-sm text-center sm:text-right">
+                &copy; 2026 FrameCarft.LK &mdash; Preserve Your Memories with Elegance. Made in Sri Lanka.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- MODALS                                                    -->
+    <!-- ========================================================= -->
+
+    <!-- Admin Login Modal -->
+    <div id="admin-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-stone-200 fade-in">
+            <div class="flex items-center justify-between mb-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
+                        <i class="fa-solid fa-shield-halved text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif font-bold text-xl text-slate-900">Admin Login</h3>
+                        <p class="text-xs text-slate-500">FrameCarft.LK Dashboard</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('admin-login-modal')" class="w-8 h-8 rounded-lg text-slate-400 hover:bg-stone-100 hover:text-slate-700 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form onsubmit="submitAdminLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1.5">Password</label>
+                    <div class="relative">
+                        <input id="admin-password-input" type="password" required placeholder="Enter admin password"
+                            class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 pr-11 text-sm">
+                        <button type="button" onclick="togglePasswordVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1">
+                            <i id="pwd-eye-icon" class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                    <p id="admin-login-error" class="hidden text-xs text-red-600 font-medium mt-2 flex items-center gap-1">
+                        <i class="fa-solid fa-circle-exclamation"></i> Incorrect password. Please try again.
+                    </p>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-amber-600 text-white font-semibold transition-colors shadow-sm">
+                    Unlock Admin Panel
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Customer Order Modal -->
+    <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-xl w-full shadow-2xl border border-stone-200 overflow-hidden my-8 fade-in">
+            <!-- Modal Header -->
+            <div class="bg-slate-900 text-white px-6 py-5 flex items-center justify-between">
+                <div>
+                    <p class="text-amber-400 text-xs font-semibold uppercase tracking-wider">Place Your Order</p>
+                    <h3 id="order-modal-title" class="font-serif font-bold text-xl mt-0.5">Frame Order</h3>
+                </div>
+                <button onclick="closeModal('order-modal')" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Order Form Content -->
+            <form id="order-form" onsubmit="submitOrder(event)" class="p-6 space-y-5">
+                <!-- Selected Frame Summary -->
+                <div class="bg-cream rounded-2xl p-4 border border-stone-200 flex items-center justify-between gap-4">
+                    <div>
+                        <p id="order-summary-cat" class="text-xs font-semibold text-amber-700 uppercase tracking-wide"></p>
+                        <p id="order-summary-size" class="text-lg font-bold text-slate-900"></p>
+                        <span id="order-summary-badge" class="inline-flex items-center gap-1 text-xs font-medium mt-1"></span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-white border border-stone-200 rounded-xl p-1">
+                        <button type="button" onclick="adjustOrderQty(-1)" class="w-8 h-8 rounded-lg hover:bg-stone-100 text-slate-700 font-bold">-</button>
+                        <input id="order-qty" type="number" min="1" value="1" readonly class="w-10 text-center font-bold text-slate-900 focus:outline-none">
+                        <button type="button" onclick="adjustOrderQty(1)" class="w-8 h-8 rounded-lg hover:bg-stone-100 text-slate-700 font-bold">+</button>
+                    </div>
+                </div>
+
+                <!-- Customer Info -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="sm:col-span-2">
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Full Name <span class="text-red-500">*</span></label>
+                        <input id="cust-name" type="text" required placeholder="e.g., Kasun Perera"
+                            class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Phone Number <span class="text-red-500">*</span></label>
+                        <input id="cust-phone" type="tel" required placeholder="07X XXX XXXX"
+                            class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">WhatsApp Number <span class="text-red-500">*</span></label>
+                        <input id="cust-whatsapp" type="tel" required placeholder="07X XXX XXXX"
+                            class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm">
+                    </div>
+                </div>
+
+                <!-- Delivery Address -->
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">
+                        Delivery Address <span id="address-req-star" class="text-red-500">*</span>
+                    </label>
+                    <textarea id="cust-address" rows="2" placeholder="No, Street, City, District"
+                        class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm"></textarea>
+                    <p id="pickup-note" class="hidden text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 mt-2">
+                        <i class="fa-solid fa-circle-info mr-1"></i> This frame size is <strong>Pickup Only (No Courier)</strong> to ensure safe handling without glass breakage. Address is optional.
+                    </p>
+                </div>
+
+                <!-- Optional Note -->
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Photo Instructions (Optional)</label>
+                    <input id="cust-note" type="text" placeholder="e.g., Add white border, black & white, gift wrap..."
+                        class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm">
+                </div>
+
+                <!-- Price Breakdown -->
+                <div class="bg-slate-50 rounded-2xl p-4 border border-stone-200 space-y-2 text-sm">
+                    <div class="flex justify-between text-slate-600">
+                        <span>Frame Subtotal</span>
+                        <span id="breakdown-subtotal" class="font-medium text-slate-900">LKR 0</span>
+                    </div>
+                    <div class="flex justify-between text-slate-600">
+                        <span>Delivery Fee</span>
+                        <span id="breakdown-delivery" class="font-medium text-slate-900">LKR 0</span>
+                    </div>
+                    <div class="pt-2 border-t border-stone-200 flex justify-between text-base font-bold text-slate-900">
+                        <span>Total Payable</span>
+                        <span id="breakdown-total" class="text-amber-700">LKR 0</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-semibold shadow-md transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-check-circle"></i>
+                    <span>Place Order</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Order Confirmation Modal -->
+    <div id="order-success-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-stone-200 text-center fade-in">
+            <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4 text-3xl">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-slate-900">Order Placed Successfully!</h3>
+            <p class="text-sm text-slate-500 mt-1">Thank you for choosing FrameCarft.LK. Your Order ID is:</p>
+            <div class="my-4 py-2.5 px-4 rounded-xl bg-stone-100 border border-stone-200 font-mono font-bold text-lg text-slate-900 tracking-wider" id="success-order-id">
+                FC-0000
+            </div>
+            <div id="success-order-summary" class="text-left text-xs bg-cream p-4 rounded-xl border border-stone-200 text-slate-700 whitespace-pre-line mb-5 font-mono leading-relaxed"></div>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <button onclick="copyOrderSummary()" class="flex-1 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-base"></i> Copy for WhatsApp
+                </button>
+                <button onclick="closeModal('order-success-modal')" class="flex-1 py-3 rounded-xl bg-stone-100 hover:bg-stone-200 text-slate-800 font-semibold text-sm transition-colors">
+                    Done
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Confirm Delete Modal (No native confirm()) -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-stone-200 fade-in">
+            <h3 id="confirm-title" class="font-bold text-lg text-slate-900 mb-2">Confirm Action</h3>
+            <p id="confirm-message" class="text-sm text-slate-500 mb-6">Are you sure?</p>
+            <div class="flex justify-end gap-2">
+                <button onclick="closeModal('confirm-modal')" class="px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-slate-700 text-sm font-medium">Cancel</button>
+                <button id="confirm-yes-btn" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold">Yes, Proceed</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- APPLICATION LOGIC                                         -->
+    <!-- ========================================================= -->
+    <script>
+        const ADMIN_PASSWORD = 'samitha@2002';
+        const STORAGE_KEY_PRODUCTS = 'framecarft_products_v1';
+        const STORAGE_KEY_ORDERS = 'framecarft_orders_v1';
+
+        // Exact Default Product Catalog
+        const DEFAULT_PRODUCTS = [
+            // Category 1: Glass Frame
+            { id: 'GF-6x4', category: 'Glass Frame', size: '6×4', cost: 350, price: 600, delivery: 350, deliveryAvailable: true },
+            { id: 'GF-5x7', category: 'Glass Frame', size: '5×7', cost: 450, price: 750, delivery: 350, deliveryAvailable: true },
+            { id: 'GF-6x8', category: 'Glass Frame', size: '6×8', cost: 500, price: 850, delivery: 350, deliveryAvailable: true },
+            { id: 'GF-8x10', category: 'Glass Frame', size: '8×10', cost: 700, price: 1150, delivery: 450, deliveryAvailable: true },
+            { id: 'GF-8x12', category: 'Glass Frame', size: '8×12', cost: 750, price: 1250, delivery: 450, deliveryAvailable: true },
+            { id: 'GF-10x12', category: 'Glass Frame', size: '10×12', cost: 850, price: 1400, delivery: 0, deliveryAvailable: false },
+            { id: 'GF-10x15', category: 'Glass Frame', size: '10×15', cost: 900, price: 1500, delivery: 0, deliveryAvailable: false },
+            { id: 'GF-12x15', category: 'Glass Frame', size: '12×15', cost: 1200, price: 1900, delivery: 0, deliveryAvailable: false },
+            { id: 'GF-12x18', category: 'Glass Frame', size: '12×18', cost: 1300, price: 2100, delivery: 0, deliveryAvailable: false },
+            { id: 'GF-16x24', category: 'Glass Frame', size: '16×24', cost: 3200, price: 4500, delivery: 0, deliveryAvailable: false },
+            { id: 'GF-20x30', category: 'Glass Frame', size: '20×30', cost: 5200, price: 7200, delivery: 0, deliveryAvailable: false },
+            // Category 2: Flymount Frame
+            { id: 'FM-8x10', category: 'Flymount Frame', size: '8×10', cost: 950, price: 1500, delivery: 450, deliveryAvailable: true },
+            { id: 'FM-8x12', category: 'Flymount Frame', size: '8×12', cost: 1150, price: 1800, delivery: 450, deliveryAvailable: true },
+            { id: 'FM-10x15', category: 'Flymount Frame', size: '10×15', cost: 1400, price: 2200, delivery: 450, deliveryAvailable: true },
+            { id: 'FM-12x18', category: 'Flymount Frame', size: '12×18', cost: 2200, price: 3200, delivery: 450, deliveryAvailable: true },
+            // Category 3: Cristel Laminate Frame
+            { id: 'CL-6x4', category: 'Cristel Laminate Frame', size: '6×4', cost: 500, price: 850, delivery: 450, deliveryAvailable: true },
+            { id: 'CL-6x8', category: 'Cristel Laminate Frame', size: '6×8', cost: 650, price: 1100, delivery: 450, deliveryAvailable: true },
+            { id: 'CL-8x10', category: 'Cristel Laminate Frame', size: '8×10', cost: 1000, price: 1600, delivery: 450, deliveryAvailable: true },
+            { id: 'CL-8x12', category: 'Cristel Laminate Frame', size: '8×12', cost: 1100, price: 1750, delivery: 450, deliveryAvailable: true },
+            { id: 'CL-10x15', category: 'Cristel Laminate Frame', size: '10×15', cost: 1500, price: 2300, delivery: 550, deliveryAvailable: true },
+            { id: 'CL-12x18', category: 'Cristel Laminate Frame', size: '12×18', cost: 1900, price: 2900, delivery: 550, deliveryAvailable: true }
+        ];
+
+        const CATEGORY_META = {
+            'Glass Frame': {
+                desc: 'Classic timber-look border with crystal-clear protective glass front. Ideal for portraits, certificates, and wall galleries.',
+                badge: 'Classic Bestseller',
+                borderClass: 'border-stone-800',
+                innerGradient: 'from-amber-50 via-stone-100 to-stone-200',
+                icon: 'fa-regular fa-image',
+                sheen: true
+            },
+            'Flymount Frame': {
+                desc: 'Modern floating mount design with depth and sleek frameless edges. Lightweight and safe for islandwide courier delivery.',
+                badge: 'Modern Floating',
+                borderClass: 'border-amber-700',
+                innerGradient: 'from-slate-800 via-slate-700 to-stone-800',
+                icon: 'fa-solid fa-layer-group',
+                sheen: false,
+                dark: true
+            },
+            'Cristel Laminate Frame': {
+                desc: 'High-gloss, scratch-resistant crystal laminate finish. Waterproof, ultra-durable, and vibrant color reproduction.',
+                badge: 'Glossy & Durable',
+                borderClass: 'border-amber-500',
+                innerGradient: 'from-amber-100 via-orange-50 to-stone-100',
+                icon: 'fa-solid fa-sparkles',
+                sheen: true
+            }
+        };
+
+        // App State
+        let products = [];
+        let orders = [];
+        let isAdminLoggedIn = false;
+        let currentCategoryFilter = 'All';
+        let selectedSizeByCategory = {};
+        let activeOrderProduct = null;
+        let lastOrderSummaryText = '';
+
+        // Initialize Data from localStorage
+        function loadData() {
+            try {
+                const storedProducts = localStorage.getItem(STORAGE_KEY_PRODUCTS);
+                products = storedProducts ? JSON.parse(storedProducts) : JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+            } catch (e) {
+                products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+            }
+            try {
+                const storedOrders = localStorage.getItem(STORAGE_KEY_ORDERS);
+                orders = storedOrders ? JSON.parse(storedOrders) : [];
+            } catch (e) {
+                orders = [];
+            }
+
+            // Initialize default selected size per category
+            ['Glass Frame', 'Flymount Frame', 'Cristel Laminate Frame'].forEach(cat => {
+                const first = products.find(p => p.category === cat);
+                if (first && !selectedSizeByCategory[cat]) {
+                    selectedSizeByCategory[cat] = first.id;
+                }
+            });
+        }
+
+        function saveProductsToStorage() {
+            localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(products));
+        }
+
+        function saveOrdersToStorage() {
+            localStorage.setItem(STORAGE_KEY_ORDERS, JSON.stringify(orders));
+        }
+
+        // Format LKR currency
+        function formatLKR(num) {
+            return 'LKR ' + Number(num || 0).toLocaleString('en-US');
+        }
+
+        // Toast Notification
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bg = type === 'error' ? 'bg-red-600' : type === 'info' ? 'bg-slate-800' : 'bg-emerald-600';
+            const icon = type === 'error' ? 'fa-circle-exclamation' : type === 'info' ? 'fa-circle-info' : 'fa-circle-check';
+            toast.className = `${bg} text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2.5 pointer-events-auto fade-in`;
+            toast.innerHTML = `<i class="fa-solid ${icon}"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        // View Switching
+        function switchView(view) {
+            const storeView = document.getElementById('storefront-view');
+            const adminView = document.getElementById('admin-view');
+            const storeBtn = document.getElementById('nav-store-btn');
+            const adminBtn = document.getElementById('nav-admin-btn');
+
+            if (view === 'admin') {
+                storeView.classList.add('hidden');
+                adminView.classList.remove('hidden');
+                adminBtn.className = 'px-3 py-2 sm:px-4 rounded-xl text-sm font-medium bg-amber-50 text-amber-700 border border-amber-200/70 transition-all flex items-center gap-1.5';
+                storeBtn.className = 'px-3 py-2 sm:px-4 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 border border-transparent transition-all';
+                renderAdminDashboard();
+            } else {
+                adminView.classList.add('hidden');
+                storeView.classList.remove('hidden');
+                storeBtn.className = 'px-3 py-2 sm:px-4 rounded-xl text-sm font-medium bg-amber-50 text-amber-700 border border-amber-200/70 transition-all';
+                adminBtn.className = 'px-3 py-2 sm:px-4 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 border border-transparent transition-all flex items-center gap-1.5';
+                renderStorefront();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Modal Helpers
+        function openModal(id) {
+            const el = document.getElementById(id);
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
+
+        // Admin Login Handling
+        function handleAdminClick() {
+            if (isAdminLoggedIn) {
+                switchView('admin');
+            } else {
+                document.getElementById('admin-password-input').value = '';
+                document.getElementById('admin-login-error').classList.add('hidden');
+                openModal('admin-login-modal');
+                setTimeout(() => document.getElementById('admin-password-input').focus(), 100);
+            }
+        }
+
+        function togglePasswordVisibility() {
+            const input = document.getElementById('admin-password-input');
+            const icon = document.getElementById('pwd-eye-icon');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        }
+
+        function submitAdminLogin(e) {
+            e.preventDefault();
+            const val = document.getElementById('admin-password-input').value;
+            const errEl = document.getElementById('admin-login-error');
+            if (val === ADMIN_PASSWORD) {
+                isAdminLoggedIn = true;
+                errEl.classList.add('hidden');
+                closeModal('admin-login-modal');
+                showToast('Welcome to FrameCarft.LK Admin Panel');
+                switchView('admin');
+            } else {
+                errEl.classList.remove('hidden');
+                document.getElementById('admin-password-input').select();
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            showToast('Logged out of Admin Panel', 'info');
+            switchView('store');
+        }
+
+        // =========================================================
+        // STOREFRONT RENDERING
+        // =========================================================
+        function filterCategory(cat) {
+            currentCategoryFilter = cat;
+            document.querySelectorAll('.cat-tab').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = 'cat-tab px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 text-white shadow-sm transition-all';
+                } else {
+                    btn.className = 'cat-tab px-4 py-2 rounded-xl text-sm font-medium bg-white text-slate-600 border border-stone-200 hover:border-amber-400 transition-all';
+                }
+            });
+            renderStorefront();
+        }
+
+        function selectCardSize(cat, productId) {
+            selectedSizeByCategory[cat] = productId;
+            renderStorefrontCards();
+        }
+
+        function renderStorefront() {
+            renderStorefrontCards();
+            renderPriceListTable();
+        }
+
+        function renderStorefrontCards() {
+            const grid = document.getElementById('frames-grid');
+            const categories = currentCategoryFilter === 'All'
+                ? ['Glass Frame', 'Flymount Frame', 'Cristel Laminate Frame']
+                : [currentCategoryFilter];
+
+            grid.innerHTML = categories.map(cat => {
+                const items = products.filter(p => p.category === cat);
+                const selectedId = selectedSizeByCategory[cat] || items[0].id;
+                const activeItem = items.find(p => p.id === selectedId) || items[0];
+                const meta = CATEGORY_META[cat];
+
+                const deliveryBadge = activeItem.deliveryAvailable
+                    ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold">
+                         <i class="fa-solid fa-truck"></i> Islandwide Delivery (${formatLKR(activeItem.delivery)})
+                       </span>`
+                    : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold">
+                         <i class="fa-solid fa-store"></i> Pickup Only (No Courier)
+                       </span>`;
+
+                const sizeButtons = items.map(item => {
+                    const isSel = item.id === activeItem.id;
+                    return `<button type="button" onclick="selectCardSize('${cat}', '${item.id}')"
+                        class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-all ${
+                            isSel
+                            ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
+                            : 'bg-stone-50 text-slate-700 border-stone-200 hover:border-amber-500'
+                        }">${item.size}"</button>`;
+                }).join('');
+
+                return `
+                <article class="bg-white rounded-3xl border border-stone-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                    <!-- Visual Frame Preview -->
+                    <div class="relative bg-stone-100 h-56 flex items-center justify-center p-6 overflow-hidden">
+                        <span class="absolute top-4 left-4 z-10 px-3 py-1 rounded-full bg-white/90 backdrop-blur text-slate-800 text-xs font-semibold shadow-sm border border-stone-200">
+                            ${meta.badge}
+                        </span>
+                        <div class="w-36 h-44 bg-white p-2 rounded-sm frame-shadow border-[8px] ${meta.borderClass} relative transform hover:scale-105 transition-transform duration-500">
+                            <div class="w-full h-full bg-gradient-to-br ${meta.innerGradient} flex flex-col items-center justify-center relative overflow-hidden">
+                                <i class="${meta.icon} text-3xl ${meta.dark ? 'text-amber-400/90' : 'text-stone-400'}"></i>
+                                <span class="text-[11px] font-bold mt-2 tracking-wider ${meta.dark ? 'text-white/90' : 'text-slate-600'}">${activeItem.size}"</span>
+                                ${meta.sheen ? '<div class="glass-sheen absolute inset-0"></div>' : ''}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Content -->
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="font-serif text-2xl font-bold text-slate-900">${cat}</h3>
+                        <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">${meta.desc}</p>
+
+                        <!-- Size Selector -->
+                        <div class="mt-5">
+                            <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-2">Select Size (inches)</label>
+                            <div class="flex flex-wrap gap-1.5">
+                                ${sizeButtons}
+                            </div>
+                        </div>
+
+                        <!-- Delivery Badge -->
+                        <div class="mt-4">
+                            ${deliveryBadge}
+                        </div>
+
+                        <!-- Price & Order CTA -->
+                        <div class="mt-auto pt-6 flex items-center justify-between gap-4 border-t border-stone-100 mt-6">
+                            <div>
+                                <p class="text-xs text-slate-400 font-medium">Selling Price</p>
+                                <p class="text-2xl font-bold text-slate-900">${formatLKR(activeItem.price)}</p>
+                            </div>
+                            <button onclick="openOrderModal('${activeItem.id}')" class="px-5 py-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-semibold text-sm shadow-sm transition-all flex items-center gap-2 shrink-0">
+                                <span>Order Now</span>
+                                <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>`;
+            }).join('');
+        }
+
+        function renderPriceListTable() {
+            const tbody = document.getElementById('price-list-tbody');
+            const filtered = currentCategoryFilter === 'All'
+                ? products
+                : products.filter(p => p.category === currentCategoryFilter);
+
+            tbody.innerHTML = filtered.map(p => `
+                <tr class="hover:bg-amber-50/40 transition-colors">
+                    <td class="py-3.5 px-6 font-medium text-slate-900">${p.category}</td>
+                    <td class="py-3.5 px-6 font-semibold text-slate-700">${p.size}"</td>
+                    <td class="py-3.5 px-6 font-bold text-slate-900">${formatLKR(p.price)}</td>
+                    <td class="py-3.5 px-6">
+                        ${p.deliveryAvailable
+                            ? `<span class="inline-flex items-center gap-1 text-emerald-700 font-medium text-xs bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200"><i class="fa-solid fa-truck"></i> ${formatLKR(p.delivery)}</span>`
+                            : `<span class="inline-flex items-center gap-1 text-amber-800 font-medium text-xs bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200"><i class="fa-solid fa-store"></i> Pickup Only</span>`
+                        }
+                    </td>
+                    <td class="py-3.5 px-6 text-right">
+                        <button onclick="openOrderModal('${p.id}')" class="px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-amber-600 text-white text-xs font-semibold transition-colors">
+                            Order
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // =========================================================
+        // ORDER MODAL & SUBMISSION
+        // =========================================================
+        function openOrderModal(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            activeOrderProduct = product;
+
+            document.getElementById('order-form').reset();
+            document.getElementById('order-qty').value = 1;
+            document.getElementById('order-summary-cat').textContent = product.category;
+            document.getElementById('order-summary-size').textContent = `${product.size}" Frame`;
+
+            const badge = document.getElementById('order-summary-badge');
+            const addrInput = document.getElementById('cust-address');
+            const addrStar = document.getElementById('address-req-star');
+            const pickupNote = document.getElementById('pickup-note');
+
+            if (product.deliveryAvailable) {
+                badge.className = 'inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 mt-1';
+                badge.innerHTML = `<i class="fa-solid fa-truck"></i> Islandwide Delivery (${formatLKR(product.delivery)})`;
+                addrInput.required = true;
+                addrInput.disabled = false;
+                addrInput.placeholder = 'No, Street, City, District';
+                addrStar.classList.remove('hidden');
+                pickupNote.classList.add('hidden');
+            } else {
+                badge.className = 'inline-flex items-center gap-1 text-xs font-semibold text-amber-700 mt-1';
+                badge.innerHTML = `<i class="fa-solid fa-store"></i> Pickup Only (No Courier)`;
+                addrInput.required = false;
+                addrInput.disabled = true;
+                addrInput.placeholder = 'Not required for Pickup Only';
+                addrStar.classList.add('hidden');
+                pickupNote.classList.remove('hidden');
+            }
+
+            updateOrderBreakdown();
+            openModal('order-modal');
+        }
+
+        function adjustOrderQty(delta) {
+            const qtyInput = document.getElementById('order-qty');
+            let val = parseInt(qtyInput.value, 10) + delta;
+            if (val < 1) val = 1;
+            if (val > 100) val = 100;
+            qtyInput.value = val;
+            updateOrderBreakdown();
+        }
+
+        function updateOrderBreakdown() {
+            if (!activeOrderProduct) return;
+            const qty = parseInt(document.getElementById('order-qty').value, 10) || 1;
+            const subtotal = activeOrderProduct.price * qty;
+            const delivery = activeOrderProduct.deliveryAvailable ? activeOrderProduct.delivery : 0;
+            const total = subtotal + delivery;
+
+            document.getElementById('breakdown-subtotal').textContent = `${formatLKR(subtotal)} (${qty} × ${formatLKR(activeOrderProduct.price)})`;
+            document.getElementById('breakdown-delivery').textContent = activeOrderProduct.deliveryAvailable ? formatLKR(delivery) : 'Pickup Only (LKR 0)';
+            document.getElementById('breakdown-total').textContent = formatLKR(total);
+        }
+
+        function submitOrder(e) {
+            e.preventDefault();
+            if (!activeOrderProduct) return;
+
+            const qty = parseInt(document.getElementById('order-qty').value, 10) || 1;
+            const subtotal = activeOrderProduct.price * qty;
+            const deliveryFee = activeOrderProduct.deliveryAvailable ? activeOrderProduct.delivery : 0;
+            const total = subtotal + deliveryFee;
+            const profit = (activeOrderProduct.price - activeOrderProduct.cost) * qty;
+
+            const orderId = 'FC-' + Math.floor(100000 + Math.random() * 900000);
+            const newOrder = {
+                id: orderId,
+                date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
+                customerName: document.getElementById('cust-name').value.trim(),
+                phone: document.getElementById('cust-phone').value.trim(),
+                whatsapp: document.getElementById('cust-whatsapp').value.trim(),
+                address: activeOrderProduct.deliveryAvailable ? document.getElementById('cust-address').value.trim() : 'Store Pickup',
+                note: document.getElementById('cust-note').value.trim(),
+                category: activeOrderProduct.category,
+                size: activeOrderProduct.size,
+                qty: qty,
+                unitPrice: activeOrderProduct.price,
+                unitCost: activeOrderProduct.cost,
+                deliveryAvailable: activeOrderProduct.deliveryAvailable,
+                deliveryFee: deliveryFee,
+                total: total,
+                profit: profit,
+                status: 'Pending'
+            };
+
+            orders.unshift(newOrder);
+            saveOrdersToStorage();
+
+            // Build WhatsApp Copy Text
+            lastOrderSummaryText =
+`FrameCarft.LK - New Order
+Order ID: ${newOrder.id}
+Frame: ${newOrder.category} (${newOrder.size}")
+Quantity: ${newOrder.qty}
+Delivery: ${newOrder.deliveryAvailable ? 'Islandwide Delivery (' + formatLKR(newOrder.deliveryFee) + ')' : 'Pickup Only'}
+Total Payable: ${formatLKR(newOrder.total)}
+Name: ${newOrder.customerName}
+Phone: ${newOrder.phone}
+Address: ${newOrder.address}${newOrder.note ? '\nNote: ' + newOrder.note : ''}`;
+
+            document.getElementById('success-order-id').textContent = newOrder.id;
+            document.getElementById('success-order-summary').textContent = lastOrderSummaryText;
+
+            closeModal('order-modal');
+            openModal('order-success-modal');
+            showToast('Order placed successfully!');
+        }
+
+        function copyOrderSummary() {
+            const temp = document.createElement('textarea');
+            temp.value = lastOrderSummaryText;
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                showToast('Order summary copied! Paste it into WhatsApp.');
+            } catch (err) {
+                showToast('Could not copy automatically.', 'error');
+            }
+            document.body.removeChild(temp);
+        }
+
+        // =========================================================
+        // ADMIN PANEL
+        // =========================================================
+        function switchAdminTab(tab) {
+            const ordersTab = document.getElementById('admin-tab-orders');
+            const pricingTab = document.getElementById('admin-tab-pricing');
+            const ordersBtn = document.getElementById('admin-tab-orders-btn');
+            const pricingBtn = document.getElementById('admin-tab-pricing-btn');
+
+            if (tab === 'orders') {
+                ordersTab.classList.remove('hidden');
+                pricingTab.classList.add('hidden');
+                ordersBtn.className = 'px-5 py-3 text-sm font-semibold border-b-2 border-amber-600 text-amber-700 transition-colors';
+                pricingBtn.className = 'px-5 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition-colors';
+                renderAdminOrders();
+            } else {
+                pricingTab.classList.remove('hidden');
+                ordersTab.classList.add('hidden');
+                pricingBtn.className = 'px-5 py-3 text-sm font-semibold border-b-2 border-amber-600 text-amber-700 transition-colors';
+                ordersBtn.className = 'px-5 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition-colors';
+                renderAdminPricing();
+            }
+        }
+
+        function renderAdminDashboard() {
+            const validOrders = orders.filter(o => o.status !== 'Cancelled');
+            const pendingCount = orders.filter(o => o.status === 'Pending').length;
+            const totalRevenue = validOrders.reduce((sum, o) => sum + Number(o.total || 0), 0);
+            const totalProfit = validOrders.reduce((sum, o) => sum + Number(o.profit || 0), 0);
+
+            document.getElementById('stat-total-orders').textContent = orders.length;
+            document.getElementById('stat-pending-orders').textContent = pendingCount;
+            document.getElementById('stat-total-revenue').textContent = formatLKR(totalRevenue);
+            document.getElementById('stat-net-profit').textContent = formatLKR(totalProfit);
+
+            renderAdminOrders();
+        }
+
+        function renderAdminOrders() {
+            const tbody = document.getElementById('admin-orders-tbody');
+            const statusFilter = document.getElementById('order-status-filter').value;
+            const list = statusFilter === 'All' ? orders : orders.filter(o => o.status === statusFilter);
+
+            if (list.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="9" class="py-12 text-center text-slate-400">
+                            <i class="fa-solid fa-inbox text-3xl mb-2 block"></i>
+                            No orders found. Placed customer orders will appear here.
+                        </td>
+                    </tr>`;
+                return;
+            }
+
+            tbody.innerHTML = list.map(o => `
+                <tr class="hover:bg-stone-50/80 transition-colors">
+                    <td class="py-3.5 px-4">
+                        <div class="font-mono font-bold text-slate-900 text-xs">${o.id}</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">${o.date}</div>
+                    </td>
+                    <td class="py-3.5 px-4">
+                        <div class="font-semibold text-slate-900">${o.customerName}</div>
+                        <div class="text-xs text-slate-500"><i class="fa-solid fa-phone mr-1 text-[10px]"></i>${o.phone}</div>
+                        <div class="text-xs text-emerald-600"><i class="fa-brands fa-whatsapp mr-1 text-[10px]"></i>${o.whatsapp}</div>
+                        ${o.note ? `<div class="text-[11px] text-amber-700 italic mt-0.5">Note: ${o.note}</div>` : ''}
+                    </td>
+                    <td class="py-3.5 px-4">
+                        <div class="font-medium text-slate-900">${o.category}</div>
+                        <div class="text-xs text-slate-500">${o.size}"</div>
+                    </td>
+                    <td class="py-3.5 px-4 text-center font-bold text-slate-800">${o.qty}</td>
+                    <td class="py-3.5 px-4">
+                        ${o.deliveryAvailable
+                            ? `<div class="text-xs font-medium text-emerald-700">Courier (${formatLKR(o.deliveryFee)})</div>
+                               <div class="text-[11px] text-slate-500 max-w-[160px] truncate" title="${o.address}">${o.address}</div>`
+                            : `<span class="text-xs font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">Pickup Only</span>`
+                        }
+                    </td>
+                    <td class="py-3.5 px-4 font-bold text-slate-900">${formatLKR(o.total)}</td>
+                    <td class="py-3.5 px-4 font-bold text-emerald-700">${formatLKR(o.profit)}</td>
+                    <td class="py-3.5 px-4">
+                        <select onchange="updateOrderStatus('${o.id}', this.value)"
+                            class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border focus:outline-none focus:ring-2 focus:ring-amber-500 ${getStatusColorClass(o.status)}">
+                            ${['Pending', 'Confirmed', 'Printing', 'Completed', 'Cancelled'].map(st =>
+                                `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`
+                            ).join('')}
+                        </select>
+                    </td>
+                    <td class="py-3.5 px-4 text-right">
+                        <button onclick="confirmDeleteOrder('${o.id}')" class="p-2 rounded-lg text-slate-400 hover:bg-red-50 hover:text-red-600 transition-colors" title="Delete Order">
+                            <i class="fa-regular fa-trash-can"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function getStatusColorClass(status) {
+            switch (status) {
+                case 'Pending': return 'bg-amber-50 text-amber-800 border-amber-300';
+                case 'Confirmed': return 'bg-blue-50 text-blue-800 border-blue-300';
+                case 'Printing': return 'bg-purple-50 text-purple-800 border-purple-300';
+                case 'Completed': return 'bg-emerald-50 text-emerald-800 border-emerald-300';
+                case 'Cancelled': return 'bg-red-50 text-red-700 border-red-300';
+                default: return 'bg-stone-50 text-slate-700 border-stone-300';
+            }
+        }
+
+        function updateOrderStatus(orderId, newStatus) {
+            const idx = orders.findIndex(o => o.id === orderId);
+            if (idx === -1) return;
+            orders[idx].status = newStatus;
+            saveOrdersToStorage();
+            renderAdminDashboard();
+            showToast(`Order ${orderId} updated to ${newStatus}`);
+        }
+
+        function confirmDeleteOrder(orderId) {
+            document.getElementById('confirm-title').textContent = 'Delete Order?';
+            document.getElementById('confirm-message').textContent = `Are you sure you want to permanently delete order ${orderId}?`;
+            const yesBtn = document.getElementById('confirm-yes-btn');
+            yesBtn.onclick = () => {
+                orders = orders.filter(o => o.id !== orderId);
+                saveOrdersToStorage();
+                renderAdminDashboard();
+                closeModal('confirm-modal');
+                showToast(`Order ${orderId} deleted`, 'info');
+            };
+            openModal('confirm-modal');
+        }
+
+        // Pricing & Profit Manager
+        function renderAdminPricing() {
+            const container = document.getElementById('admin-pricing-container');
+            const categories = ['Glass Frame', 'Flymount Frame', 'Cristel Laminate Frame'];
+
+            container.innerHTML = categories.map(cat => {
+                const items = products.filter(p => p.category === cat);
+                const rows = items.map(item => {
+                    const profit = item.price - item.cost;
+                    const margin = item.price > 0 ? Math.round((profit / item.price) * 100) : 0;
+                    return `
+                    <tr data-product-id="${item.id}" class="hover:bg-stone-50/70">
+                        <td class="py-3 px-4 font-bold text-slate-900">${item.size}"</td>
+                        <td class="py-3 px-4">
+                            <input type="number" min="0" value="${item.cost}" oninput="recalcPricingRow('${item.id}')"
+                                class="edit-cost w-24 px-2.5 py-1.5 rounded-lg border border-stone-300 text-sm focus:outline-none focus:border-amber-500">
+                        </td>
+                        <td class="py-3 px-4">
+                            <input type="number" min="0" value="${item.price}" oninput="recalcPricingRow('${item.id}')"
+                                class="edit-price w-24 px-2.5 py-1.5 rounded-lg border border-stone-300 text-sm font-semibold focus:outline-none focus:border-amber-500">
+                        </td>
+                        <td class="py-3 px-4">
+                            <input type="number" min="0" value="${item.delivery}" ${item.deliveryAvailable ? '' : 'disabled'}
+                                class="edit-delivery w-24 px-2.5 py-1.5 rounded-lg border border-stone-300 text-sm focus:outline-none focus:border-amber-500 disabled:bg-stone-100 disabled:text-stone-400">
+                        </td>
+                        <td class="py-3 px-4">
+                            <label class="inline-flex items-center gap-2 cursor-pointer select-none text-xs font-medium">
+                                <input type="checkbox" ${item.deliveryAvailable ? 'checked' : ''} onchange="toggleRowDelivery('${item.id}', this.checked)"
+                                    class="edit-del-avail w-4 h-4 accent-amber-600 rounded">
+                                <span class="del-label ${item.deliveryAvailable ? 'text-emerald-700' : 'text-amber-700'}">
+                                    ${item.deliveryAvailable ? 'Delivery Available' : 'Pickup Only'}
+                                </span>
+                            </label>
+                        </td>
+                        <td class="py-3 px-4 font-bold row-profit ${profit >= 0 ? 'text-emerald-700' : 'text-red-600'}">
+                            ${formatLKR(profit)}
+                        </td>
+                        <td class="py-3 px-4 font-semibold row-margin ${margin >= 0 ? 'text-slate-700' : 'text-red-600'}">
+                            ${margin}%
+                        </td>
+                    </tr>`;
+                }).join('');
+
+                return `
+                <div class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
+                    <div class="bg-stone-50 px-5 py-3.5 border-b border-stone-200 flex items-center justify-between">
+                        <h4 class="font-serif font-bold text-lg text-slate-900">${cat}</h4>
+                        <span class="text-xs font-semibold text-slate-500">${items.length} sizes</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm">
+                            <thead class="text-slate-500 text-xs uppercase tracking-wider border-b border-stone-100 bg-white">
+                                <tr>
+                                    <th class="py-2.5 px-4">Size</th>
+                                    <th class="py-2.5 px-4">Cost (LKR)</th>
+                                    <th class="py-2.5 px-4">Selling Price (LKR)</th>
+                                    <th class="py-2.5 px-4">Delivery Fee</th>
+                                    <th class="py-2.5 px-4">Courier Option</th>
+                                    <th class="py-2.5 px-4">Profit</th>
+                                    <th class="py-2.5 px-4">Margin</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-stone-100">${rows}</tbody>
+                        </table>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function toggleRowDelivery(productId, isAvailable) {
+            const row = document.querySelector(`tr[data-product-id="${productId}"]`);
+            if (!row) return;
+            const delInput = row.querySelector('.edit-delivery');
+            const label = row.querySelector('.del-label');
+            delInput.disabled = !isAvailable;
+            if (!isAvailable) {
+                delInput.value = 0;
+                label.textContent = 'Pickup Only';
+                label.className = 'del-label text-amber-700';
+            } else {
+                label.textContent = 'Delivery Available';
+                label.className = 'del-label text-emerald-700';
+            }
+        }
+
+        function recalcPricingRow(productId) {
+            const row = document.querySelector(`tr[data-product-id="${productId}"]`);
+            if (!row) return;
+            const cost = Number(row.querySelector('.edit-cost').value) || 0;
+            const price = Number(row.querySelector('.edit-price').value) || 0;
+            const profit = price - cost;
+            const margin = price > 0 ? Math.round((profit / price) * 100) : 0;
+
+            const profitEl = row.querySelector('.row-profit');
+            const marginEl = row.querySelector('.row-margin');
+            profitEl.textContent = formatLKR(profit);
+            profitEl.className = `py-3 px-4 font-bold row-profit ${profit >= 0 ? 'text-emerald-700' : 'text-red-600'}`;
+            marginEl.textContent = `${margin}%`;
+            marginEl.className = `py-3 px-4 font-semibold row-margin ${margin >= 0 ? 'text-slate-700' : 'text-red-600'}`;
+        }
+
+        function savePricingChanges() {
+            document.querySelectorAll('tr[data-product-id]').forEach(row => {
+                const id = row.dataset.productId;
+                const prod = products.find(p => p.id === id);
+                if (!prod) return;
+                prod.cost = Math.max(0, Number(row.querySelector('.edit-cost').value) || 0);
+                prod.price = Math.max(0, Number(row.querySelector('.edit-price').value) || 0);
+                prod.deliveryAvailable = row.querySelector('.edit-del-avail').checked;
+                prod.delivery = prod.deliveryAvailable ? Math.max(0, Number(row.querySelector('.edit-delivery').value) || 0) : 0;
+            });
+            saveProductsToStorage();
+            renderStorefront();
+            showToast('All pricing changes saved & live on storefront!');
+        }
+
+        function resetPricingDefaults() {
+            document.getElementById('confirm-title').textContent = 'Reset to Default Prices?';
+            document.getElementById('confirm-message').textContent = 'This will restore all 21 frame sizes to the original FrameCarft.LK cost, selling price, and delivery fee defaults.';
+            const yesBtn = document.getElementById('confirm-yes-btn');
+            yesBtn.onclick = () => {
+                products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+                saveProductsToStorage();
+                renderAdminPricing();
+                renderStorefront();
+                closeModal('confirm-modal');
+                showToast('Pricing restored to defaults', 'info');
+            };
+            openModal('confirm-modal');
+        }
+
+        // Boot App
+        window.addEventListener('DOMContentLoaded', () => {
+            loadData();
+            renderStorefront();
+        });
+    </script>
+</body>
+</html>
